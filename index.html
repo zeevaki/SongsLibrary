@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Song Library</title>
+    <!-- Stylesheet linked in <head> so styles are applied before first paint. -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+
+    <header class="site-header">
+      <h1 class="site-title">Song Library</h1>
+      <p class="site-subtitle">Search millions of real songs</p>
+    </header>
+
+    <main class="main-content">
+
+      <!-- <form> used instead of <div> so Enter key triggers submission
+           without JavaScript handling the keydown event manually. -->
+      <section class="search-section">
+        <form id="search-form" class="search-form">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search artist, song, or album…"
+            autocomplete="off"
+            aria-label="Search for a song"
+          />
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+      </section>
+
+      <!-- aria-live="polite" announces status changes to screen readers
+           without interrupting what they are currently reading. -->
+      <div id="status-message" class="status-message" aria-live="polite"></div>
+
+      <section id="controls-bar" class="controls-bar hidden">
+        <span id="result-count" class="result-count"></span>
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" class="sort-select">
+            <option value="az">Title A → Z</option>
+            <option value="za">Title Z → A</option>
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+      </section>
+
+      <div id="song-grid" class="song-grid"></div>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Song Library</strong> &mdash;
+        Data provided by the
+        <a
+          href="https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >iTunes Search API</a>
+      </p>
+      <p>&copy; 2026 Zenab Waqi. All rights reserved.</p>
+    </footer>
+
+    <!-- Script placed at end of <body> so all DOM elements above exist
+         when app.js runs. Avoids the need for DOMContentLoaded wrappers. -->
+    <script src="js/app.js"></script>
+
+  </body>
+</html>

@@ -1,0 +1,349 @@
+/* ── Design tokens ───────────────────────────────────────────────────────────
+   All colours, radii, and shadows are defined here so a full rebrand
+   requires changing this block only, not hunting through the file.
+   ──────────────────────────────────────────────────────────────────────── */
+:root {
+  --color-bg:           #0d0d14;
+  --color-surface:      #14141f;
+  --color-border:       #1f1f30;
+  --color-border-hover: #38375a;
+  --color-accent:       #7c6af7;
+  --color-text:         #e2e0f0;
+  --color-muted:        #6b6880;
+  --color-error:        #f87171;
+
+  --radius-card:  14px;
+  --radius-input: 10px;
+  --shadow-card:  0 4px 24px rgba(0, 0, 0, 0.4);
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  /* Column flex pushes the footer to the bottom regardless of content height. */
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.site-header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  /* Gradient clipped to text — falls back to the inherited colour in
+     browsers that don't support background-clip: text. */
+  background: linear-gradient(135deg, #c4b5fd, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.site-subtitle {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Main ────────────────────────────────────────────────────────────────── */
+
+/* flex: 1 absorbs leftover vertical space, keeping the footer pinned. */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Search ──────────────────────────────────────────────────────────────── */
+.search-section {
+  padding: 2rem 0 1rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.search-input {
+  flex: 1;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input::placeholder { color: var(--color-muted); }
+.search-input:focus         { border-color: var(--color-accent); }
+
+.search-btn {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-input);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.search-btn:hover  { background: #6554e0; }
+.search-btn:active { transform: scale(0.97); }
+
+/* ── Status message ──────────────────────────────────────────────────────── */
+.status-message {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  display: none;
+}
+
+.status-message.is-error   { color: var(--color-error); }
+.status-message.is-loading { color: var(--color-accent); }
+
+/* ── Controls bar ────────────────────────────────────────────────────────── */
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hidden { display: none !important; }
+
+.result-count {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.sort-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sort-wrapper label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sort-select {
+  /* appearance: none removes the native OS arrow so the custom SVG
+     background-image renders consistently across all browsers. */
+  appearance: none;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.45rem 2.2rem 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6880' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+}
+
+.sort-select:focus { border-color: var(--color-accent); }
+
+/* ── Song grid ───────────────────────────────────────────────────────────── */
+
+/* auto-fill + minmax() gives a fully responsive grid with no breakpoints:
+   columns are added/removed as the viewport widens or narrows. */
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+
+/* ── Song card ───────────────────────────────────────────────────────────── */
+.song-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.song-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-3px);
+}
+
+/* ── Artwork + play button ───────────────────────────────────────────────── */
+
+/* position: relative establishes the stacking context so the absolutely
+   positioned play button is measured from this wrapper, not the page. */
+.card-artwork-wrapper {
+  position: relative;
+}
+
+.card-artwork {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--color-border);
+}
+
+.card-play-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(124, 106, 247, 0.92);
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* opacity animates smoothly; display:none cannot be transitioned. */
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s;
+}
+
+.card-artwork-wrapper:hover .card-play-btn,
+.song-card.is-playing .card-play-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-play-btn:hover  { background: rgba(101, 84, 224, 1); transform: scale(1.1); }
+.card-play-btn:active { transform: scale(0.94); }
+
+/* Glowing border indicates the actively playing card. */
+.song-card.is-playing {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--color-accent), 0 0 22px rgba(124, 106, 247, 0.25);
+}
+
+/* ── Card body ───────────────────────────────────────────────────────────── */
+.card-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ddd8ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-artist {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-album {
+  font-size: 0.78rem;
+  color: #3d3b55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.5rem;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.card-year {
+  font-size: 0.74rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+  background: #1a1a2e;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.card-duration {
+  font-size: 0.74rem;
+  color: #3d3b55;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .site-title { font-size: 1.6rem; }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-btn { width: 100%; }
+}
